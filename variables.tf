@@ -25,6 +25,10 @@ Optional:
         - ecpu_per_second (optional, block):
             - maximum (optional)
             - minimum (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -53,6 +57,11 @@ EOT
         minimum = optional(number)
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
